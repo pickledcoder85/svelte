@@ -12,10 +12,11 @@ The format should remain simple:
 
 ### Planned
 
-- Post-Phase-1 planning is now focused on calculation-engine consolidation, adaptive-maintenance groundwork, and premium agent-ready plan infrastructure.
-- Structured exercise-estimation, versioned target generation, and richer target-source persistence remain planned and documented.
-- Camera-food persistence should move toward a user-scoped foodbank plus a curated global catalog, with manual entry staying user-only and camera ingestion promoting globally only after later quality checks.
-- The `Home` calorie chart should later support draggable consumed meal points so a checked meal can be re-timestamped in 30-minute increments when the user logs it after the fact.
+- Edit a saved workout (today: delete and add again).
+- Gus as coach: check-ins and suggestions delivered through the same notifications as water reminders.
+- Split `App.tsx` stage B: move state into per-domain hooks.
+- Adaptive expenditure from logged intake and the weight trend; nutrition style shaping the macro split.
+- See `docs/DEPLOYMENT_ROADMAP.md` for the full list.
 
 ### Added
 
@@ -43,6 +44,8 @@ The format should remain simple:
 - The installed app picks up new deploys by itself: on returning to it (and hourly while open) it fetches a fresh index.html, compares the app script it names with the one running, and reloads when they differ, but only on Today or Trends with no sheet or editor open and nothing being typed (other screens can hold unsaved edits, so it waits until you're back). iOS resumes home-screen apps from memory, so before this a deploy needed the app closed and reopened. The service worker never caches the check (`?relish-update-check`).
 
 ### Changed
+
+- Documentation: new `docs/ARCHITECTURE.md` (how Relish is built and why), with an interactive `docs/architecture.html` and a printable `docs/architecture.pdf`. The README is rewritten to match the app as it is (features, stack, outside services, commands), and `docs/PROJECT_SETUP.md` lists `TRANSCRIBE_MODEL`.
 
 - Housekeeping (no behaviour change): `frontend/App.tsx` is split into screens under `frontend/src/screens/` (about 9,900 → 4,000 lines; state stays in App for now), with shared styles and constants in `src/screens/shared/` and helpers in `src/lib/app-format.ts`. `backend/app/repositories/sqlite.py` is now a package of per-domain mixins composed into `SQLiteRepository` (imports unchanged); the lock guard test walks every module and a new test refuses a method defined twice. Dead code removed: about 3,450 lines in the frontend (Tracker leftovers, the unused dashboard chart chain, 18 unused files, 14 unused API wrappers, 90+ unused styles) and 255 in the backend.
 
