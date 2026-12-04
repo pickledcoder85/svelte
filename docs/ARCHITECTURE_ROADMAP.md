@@ -1,5 +1,7 @@
 # Architecture Roadmap
 
+> **Historical planning document.** The current architecture is described in [ARCHITECTURE.md](ARCHITECTURE.md) (also as [interactive HTML](architecture.html) and [PDF](architecture.pdf)). This file records the original plan and its review.
+
 This document captures the implementation plan for the three core layers of the product:
 
 - frontend
